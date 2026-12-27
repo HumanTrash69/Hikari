@@ -2,9 +2,21 @@
 
 ## Install and update
 
-Hikari targets Windows 10 version 1703 or later and Windows 11 on x64 PCs. Run HikariSetup.exe under your everyday Windows account. No administrator access is required. This build is unsigned. Check the download source and compare the SHA-256 to the published checksum when available.
+Hikari runs on Windows 10 version 1703 or later and Windows 11 on x64 PCs. Download **HikariSetup.exe** from [Hikari’s GitHub releases](https://github.com/HumanTrash69/Hikari/releases/latest) and run it under your regular Windows account. No administrator access is required.
+
+The installer is unsigned. If Windows SmartScreen says “Windows protected your PC,” select **More info** to see the app name. Choose **Run anyway** only if you trust the installer and downloaded **HikariSetup.exe** from the official release. If you're unsure, choose **Don’t run**. You can also [verify the download](#verify-your-download).
 
 Setup installs to `%LOCALAPPDATA%\Programs\Hikari`. It adds a Start menu entry and offers a desktop shortcut. The downloaded installer can then be deleted. Quit Hikari from the tray before running setup again. Updates retain Hikari settings. To remove the app, quit it and use Windows Settings → Apps → Installed apps. The settings file stays in `%LOCALAPPDATA%\Hikari\preferences.json`.
+
+### Verify your download
+
+Open the [Hikari release](https://github.com/HumanTrash69/Hikari/releases) you downloaded and find `SHA256SUMS.txt` under **Assets**. In the folder containing `HikariSetup.exe`, open PowerShell and run this command.
+
+```powershell
+Get-FileHash .\HikariSetup.exe -Algorithm SHA256
+```
+
+Compare the full hash with the one in `SHA256SUMS.txt` for the same version. Uppercase and lowercase letters are equivalent. If the values differ, do not run the file. A matching hash confirms that your file is identical to the published release. It cannot verify the publisher or guarantee the software is safe.
 
 ## Adjust brightness
 

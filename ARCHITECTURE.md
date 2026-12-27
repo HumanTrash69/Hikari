@@ -60,4 +60,4 @@ The installer is `target/HikariSetup.exe`. The program is `target/x86_64-pc-wind
 - Run `python3 installer/icons.py` from the root to rebuild the checked-in logo and eight-size ICO. Rust generates the pixel data, then Python packs the ICO with PNG compression at 128 and 256 pixels. Smaller entries have an alpha channel and a monochrome transparency mask.
 - The About page uses the GitHub mark from Simple Icons. The source SVG and 64×64 grayscale mask live in src/ui. See [notices](THIRD-PARTY.txt).
 - In `--demo` mode the app uses simulated displays, skips settings writes and disables startup editing. Shortcuts remain real and the display sleep command can still turn off the screen. The `--background` flag starts the normal app with the panel hidden.
-- The [Windows checklist](CONTRIBUTING.md) covers hardware and Explorer behavior that a cross-build cannot test.
+- Test the installer, tray icon, startup, brightness controls and monitor detection on Windows hardware before publishing a release.
