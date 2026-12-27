@@ -1,0 +1,34 @@
+# Using Hikari
+
+## Install and update
+
+Hikari targets Windows 10 version 1703 or later and Windows 11 on x64 PCs. Run HikariSetup.exe under your everyday Windows account. No administrator access is required. This build is unsigned. Check the download source and compare the SHA-256 to the published checksum when available.
+
+Setup installs to `%LOCALAPPDATA%\Programs\Hikari`. It adds a Start menu entry and offers a desktop shortcut. The downloaded installer can then be deleted. Quit Hikari from the tray before running setup again. Updates retain Hikari settings. To remove the app, quit it and use Windows Settings → Apps → Installed apps. The settings file stays in `%LOCALAPPDATA%\Hikari\preferences.json`.
+
+## Adjust brightness
+
+Click the sun to open the panel. Drag a slider, scroll over a display, or use Tab and the arrow keys. Linking makes dragging set the same target across displays. Wheel and arrow adjustments apply the same change to each display. Minimum and maximum limits always apply.
+
+The refresh arrow reads the hardware again. The top-right sliders open Settings. Right-click the tray icon to refresh, put the displays to sleep, open settings or quit. The overlay stays visible for two seconds after the last shortcut or tray wheel adjustment, then fades.
+
+## Settings
+
+- **General** controls tray scrolling, the overlay, startup, restore, step size and theme. Keep the tray icon visible for wheel control. Restore is off by default. Use it if the monitor resets brightness at startup. Open About at the bottom for the version and [GitHub repository](https://github.com/HumanTrash69/Hikari).
+- **Keys** enables Ctrl + Alt + ↑ and ↓ by default on new installs. Updating keeps your saved choice. If shortcuts were off, switch on **Enable shortcuts** here. Per-display mode allows a different pair for each selected screen. Click Brighter or Dimmer and hold Ctrl or Alt with a letter, digit, arrow or F1–F12. Shift is optional. Backspace clears a binding and Escape cancels. Link displays does not change shortcut targets.
+- **Displays** lets you choose the screen, rename it, change its position or drag its brightness limits. Press Enter to save a name. An empty name restores the detected label. Device identifiers can change when switching docks or ports.
+- **Schedule** uses local time with 15-minute increments. The daily schedule takes priority over brightness restore. A manual change stops the current transition. The next scheduled boundary still applies.
+
+## Starting with Windows
+
+Launch at start-up registers Hikari with the current user's Windows Run key. Windows controls startup approval and timing. If the switch says **Off in Windows**, follow it to Settings → Apps → Startup. If Windows approval is unclear, the switch shows registration and the note tells you to check Windows. Hikari never edits Windows approval flags.
+
+The first Hikari install uses fresh defaults. Quit the Luma preview before installing. If you choose Launch at start-up, setup removes the previous preview's startup entry only when both its installation path and exact registered command match. Previous files and preferences stay in place. You can uninstall the preview separately.
+
+## Missing displays
+
+External monitors require working DDC/CI brightness support. Enable it in the monitor menu and try a direct cable if a dock, switch or adapter blocks commands. Built-in screens require a working Windows brightness driver. Displays without a readable brightness control are omitted. Refresh after changing connections. Hikari also retries discovery after startup, resume and display changes. A generic label such as Display 3 follows detection order and can differ from Windows numbering.
+
+## Shortcut icon
+
+The installer explicitly uses the icon embedded in Hikari.exe for both shortcuts. If an old pinned shortcut still points to a preview, unpin it and pin Hikari from Start. For a stale desktop shortcut, rerun setup with Desktop shortcut selected and check its target.

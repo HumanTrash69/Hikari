@@ -1,0 +1,44 @@
+name: Build Hikari
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    env:
+      CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER: x86_64-w64-mingw32-gcc-posix
+    steps:
+      - name: Install cross-build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git curl gcc libc6-dev gcc-mingw-w64-x86-64-posix nsis
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        run: |
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error https://sh.rustup.rs -o /tmp/rustup.sh
+          sh /tmp/rustup.sh -y --default-toolchain 1.88.0 --profile minimal --component rustfmt,clippy --target x86_64-pc-windows-gnu
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Validate, test and build
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml)
+          grep -Fx "!define VERSION \"$version\"" installer/Hikari.nsi
+          if [ "$GITHUB_REF_TYPE" = tag ]; then test "$GITHUB_REF_NAME" = "v$version"; fi
+          cargo fmt --check
+          cargo test --locked
+          cargo clippy --locked --all-targets --target x86_64-pc-windows-gnu -- -D warnings
+          cargo build --locked --release --target x86_64-pc-windows-gnu
+          makensis installer/Hikari.nsi
+          cd target
+          sha256sum HikariSetup.exe > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hikari-Windows-x64
+          path: |
+            target/HikariSetup.exe
+            target/SHA256SUMS.txt
+          if-no-files-found: error
