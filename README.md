@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  Hikari is a lightweight brightness controller for Windows, written in Rust.<br>
-  Adjust your laptop screen and external monitors from the system tray, individually or together.
+  Hikari is a lightweight, multi-monitor brightness controller for Windows, written in Rust.<br>
+  Adjust the brightness of your built-in display and external monitors from the system tray, individually or together.
 </p>
 
 <p align="center">
