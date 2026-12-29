@@ -2,7 +2,9 @@
 <h1 align="center">Hikari</h1>
 
 <p align="center">
-  <a href="https://github.com/HumanTrash69/Hikari/releases/latest/download/HikariSetup.exe"><img src="assets/download.svg" width="284" alt="Download Hikari for Windows"></a>
+  <a href="https://github.com/HumanTrash69/Hikari/releases/latest/download/HikariSetup.exe"><img src="assets/download.svg" width="284" alt="Download Hikari for Windows (.exe)"></a>
+  &nbsp;
+  <a href="https://apps.microsoft.com/store/detail/9PLK7CX4DMFC?cid=DevShareMCLPCS"><img src="https://get.microsoft.com/images/en-us%20dark.svg" height="46" alt="Get Hikari from the Microsoft Store"></a>
 </p>
 
 <p align="center">
@@ -16,7 +18,7 @@
 
 ## Get started
 
-1. Open [Releases](https://github.com/HumanTrash69/Hikari/releases/latest) and download **HikariSetup.exe** under **Assets**.
+1. Install Hikari from the [Microsoft Store](https://apps.microsoft.com/store/detail/9PLK7CX4DMFC?cid=DevShareMCLPCS) and skip to step 3, or download **HikariSetup.exe** from [Releases](https://github.com/HumanTrash69/Hikari/releases/latest).
 2. Run the installer for your Windows account. Choose whether to launch Hikari at start-up or add a desktop shortcut.
 
    > The installer is unsigned, so Windows SmartScreen may show “Unknown publisher.” If you downloaded **HikariSetup.exe** from the official release above and trust it, select **More info** → **Run anyway**.
