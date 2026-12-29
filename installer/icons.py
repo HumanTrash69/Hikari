@@ -1,4 +1,5 @@
 """Run from the repository root to regenerate the embedded icons and README logo."""
+import argparse
 import os
 from pathlib import Path
 import struct
@@ -19,17 +20,29 @@ def png(dib, n):
     return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
             + chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b""))
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--store-assets", type=Path)
+assets = parser.parse_args().store_assets
+
 with tempfile.TemporaryDirectory() as temp:
     exe = Path(temp) / ("icon.exe" if os.name == "nt" else "icon")
     subprocess.run(["rustc", "-O", "installer/icon.rs", "-o", exe], check=True)
-    raw = subprocess.check_output([exe])
+    raw = subprocess.check_output([exe, "--store"] if assets else [exe])
 
 images = []
 while raw:
     n = struct.unpack_from("<I", raw, 4)[0]
     size = 40 + 4 * n * (n + (n + 31) // 32)
     dib, raw = raw[:size], raw[size:]
+    if assets:
+        assets.mkdir(parents=True, exist_ok=True)
+        name = {44: "Square44x44Logo", 50: "StoreLogo", 150: "Square150x150Logo", 300: "ListingLogo"}[n]
+        (assets / (name + ".png")).write_bytes(png(dib, n))
+        continue
     images.append((n, png(dib, n) if n >= 128 else dib))
+
+if assets:
+    raise SystemExit(0)
 
 directory = struct.pack("<HHH", 0, 1, len(images))
 offset = 6 + 16 * len(images)

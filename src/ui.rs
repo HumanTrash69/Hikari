@@ -29,8 +29,14 @@ fn wide(s: &str) -> Vec<u16> {
     s.encode_utf16().chain([0]).collect()
 }
 thread_local! {static APP:RefCell<Option<App>>=const{RefCell::new(None)};}
+#[cfg(not(feature = "store"))]
 mod login;
+#[cfg(not(feature = "store"))]
 use crate::startup::State;
+#[cfg(feature = "store")]
+mod store_login;
+#[cfg(feature = "store")]
+use store_login::State;
 fn file() -> std::path::PathBuf {
     std::path::PathBuf::from(std::env::var_os("LOCALAPPDATA").unwrap_or_default())
         .join("Hikari")
@@ -75,6 +81,8 @@ struct App {
     linked: bool,
     hotkeys: bool,
     login: State,
+    #[cfg(feature = "store")]
+    startup_task: store_login::Task,
     tray_attempts: std::cell::Cell<u8>,
     schedule: bool,
     times: [u32; 2],
@@ -499,6 +507,14 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: usize, lp: isize) -> isize
                         a.scan()
                     }
                 }
+                #[cfg(feature = "store")]
+                store_login::PENDING => {
+                    KillTimer(h, store_login::PENDING);
+                    if a.settings && IsWindowVisible(h) != 0 {
+                        a.refresh_login();
+                        a.redraw();
+                    }
+                }
                 9 => {
                     if IsWindowVisible(h) == 0 || !a.settings {
                         KillTimer(h, 9);
@@ -710,6 +726,8 @@ pub fn run() {
             }
             return;
         }
+        #[cfg(feature = "store")]
+        let _runtime = store_login::Runtime::init();
         let instance = GetModuleHandleW(null());
         let icon = paint::icon(instance);
         let wc = WNDCLASSW {
@@ -811,6 +829,8 @@ pub fn run() {
             linked: prefs.linked,
             hotkeys: prefs.hotkeys,
             login: State::Off,
+            #[cfg(feature = "store")]
+            startup_task: store_login::Task::default(),
             tray_attempts: std::cell::Cell::new(0),
             schedule: prefs.schedule,
             times: prefs.times,

@@ -105,6 +105,17 @@ External monitors need DDC/CI support. If a monitor is missing, enable **DDC/CI*
 </tr>
 </table>
 
+## Build from source
+
+Both editions share the brightness controls, settings and shortcuts. Choose the build that matches how you want to install Hikari.
+
+| Distribution | Build instructions | Launch at start-up |
+|---|---|---|
+| GitHub | [Build HikariSetup.exe with NSIS](ARCHITECTURE.md#build-the-installer) | Current user's Windows Run key |
+| Microsoft Store | [Build the MSIX package](installer/store/README.md) | Windows startup task declared in the package |
+
+GitHub releases and Store updates ship independently. For the source of a specific GitHub installer, check out its [release tag](https://github.com/HumanTrash69/Hikari/releases).
+
 [User guide](GUIDE.md) · [Changelog](CHANGELOG.md)
 
 Hikari is **free and open source** under the [MIT license](https://github.com/HumanTrash69/Hikari/blob/main/LICENSE).

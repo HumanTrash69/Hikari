@@ -1,6 +1,6 @@
 [package]
 name = "hikari-tray"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 description = "A native Windows tray app for adjusting display brightness"
 repository = "https://github.com/HumanTrash69/Hikari"
@@ -16,7 +16,12 @@ lto = true
 panic = "abort"
 strip = true
 
+[features]
+store = ["dep:windows", "dep:windows-future"]
+
 [target.'cfg(windows)'.dependencies]
+windows = { version = "0.60", optional = true, features = ["ApplicationModel", "Win32_System_WinRT"] }
+windows-future = { version = "0.1", optional = true }
 windows-sys = { version = "0.59", features = [
     "Win32_Foundation",
     "Win32_Graphics_Gdi",

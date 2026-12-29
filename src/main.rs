@@ -2,6 +2,7 @@
 #[cfg(windows)]
 mod hardware;
 mod prefs;
+#[cfg(any(test, not(feature = "store")))]
 mod startup;
 #[cfg(windows)]
 mod ui;

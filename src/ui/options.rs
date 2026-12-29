@@ -238,6 +238,9 @@ impl App {
             if self.tab == 0 {
                 self.refresh_login();
             }
+            // The Store startup query can dispatch a paint while the click is
+            // still being handled. Request a fresh paint after it returns.
+            self.redraw();
             return;
         }
         if self.tab == 0 && (397..436).contains(&y) && (12..112).contains(&x) {
@@ -418,7 +421,12 @@ impl App {
         let dx = x - m.left();
         let dy = y - m.top - 5;
         if dx < 0 || dx >= m.width || dy < 0 || dy >= m.height() - 10 {
-            self.cancel();
+            if (12..352).contains(&x) && (58..94).contains(&y) {
+                // A click on a visible tab also dismisses the dropdown.
+                self.option(x, y);
+            } else {
+                self.cancel();
+            }
             return;
         }
         let index = (dy / 32 * m.cols + dx / (m.width / m.cols)) as usize + m.offset;

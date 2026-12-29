@@ -2,7 +2,15 @@
 
 ## Install and update
 
-Hikari runs on Windows 10 version 1703 or later and Windows 11 on x64 PCs. Download **HikariSetup.exe** from [Hikari’s GitHub releases](https://github.com/HumanTrash69/Hikari/releases/latest) and run it under your regular Windows account. No administrator access is required.
+Choose one edition for your x64 PC. Both support Windows 11.
+
+### Microsoft Store
+
+Install [Hikari from the Microsoft Store](https://apps.microsoft.com/detail/9PLK7CX4DMFC) on Windows 10 version 2004 or later. Launch Hikari from Start. The Store handles updates according to your Store settings.
+
+### GitHub installer
+
+This edition requires Windows 10 version 1703 or later, including Windows 11. Download **HikariSetup.exe** from [Hikari’s GitHub releases](https://github.com/HumanTrash69/Hikari/releases/latest) and run it under your regular Windows account. No administrator access is required.
 
 The installer is unsigned. If Windows SmartScreen says “Windows protected your PC,” select **More info** to see the app name. Choose **Run anyway** only if you trust the installer and downloaded **HikariSetup.exe** from the official release. If you're unsure, choose **Don’t run**. You can also [verify the download](#verify-your-download).
 
@@ -33,9 +41,9 @@ The refresh arrow reads the hardware again. The top-right sliders open Settings.
 
 ## Starting with Windows
 
-Launch at start-up registers Hikari with the current user's Windows Run key. Windows controls startup approval and timing. If the switch says **Off in Windows**, follow it to Settings → Apps → Startup. If Windows approval is unclear, the switch shows registration and the note tells you to check Windows. Hikari never edits Windows approval flags.
+Use **General → Launch at start-up** to start Hikari quietly in the tray when you sign in. The Microsoft Store edition uses a Windows startup task. The GitHub edition registers Hikari with the current user's Windows Run key. Windows controls startup approval and timing. If the switch says **Off in Windows**, follow it to Settings → Apps → Startup. If Windows approval is unclear, the switch shows registration and the note tells you to check Windows. Hikari never edits Windows approval flags.
 
-The first Hikari install uses fresh defaults. Quit the Luma preview before installing. If you choose Launch at start-up, setup removes the previous preview's startup entry only when both its installation path and exact registered command match. Previous files and preferences stay in place. You can uninstall the preview separately.
+If you use the GitHub installer, quit the Luma preview before installing. If you choose Launch at start-up, setup removes the previous preview's startup entry only when both its installation path and exact registered command match. Previous files and preferences stay in place. You can uninstall the preview separately.
 
 ## Missing displays
 

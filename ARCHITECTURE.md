@@ -1,6 +1,6 @@
 # Inside Hikari
 
-The application is written in Rust. Its interface uses the Win32 windowing API and GDI directly through `windows-sys`. There is no webview, JavaScript bundle or separate UI framework. NSIS packages the Windows installer. Python and PowerShell are development tools only.
+The application is written in Rust. Its interface uses the Win32 windowing API and GDI directly through `windows-sys`. There is no webview, JavaScript bundle or separate UI framework. NSIS builds the standalone installer. The Microsoft Store edition uses MSIX. Python and PowerShell are development tools only.
 
 ```mermaid
 flowchart TD
@@ -23,7 +23,8 @@ flowchart TD
 | [ui/options.rs](src/ui/options.rs) | Settings, display ordering, selection menus and shortcut assignment |
 | [ui/feedback.rs](src/ui/feedback.rs) | Tray wheel handling, overlay and transitions |
 | [prefs.rs](src/prefs.rs) | Serde JSON model, defaults, validation and per-device mappings |
-| [startup.rs](src/startup.rs) and [ui/login.rs](src/ui/login.rs) | Startup state and current-user registry access |
+| [startup.rs](src/startup.rs) and [ui/login.rs](src/ui/login.rs) | Standalone startup state and current-user registry access |
+| [ui/store_login.rs](src/ui/store_login.rs) | Store startup state and asynchronous Windows StartupTask requests |
 | [hardware.rs](src/hardware.rs) | WMI, external monitor handles and queued brightness changes |
 | [build.rs](build.rs) and [installer](installer) | Windows resources, icon sources and setup |
 
@@ -54,6 +55,19 @@ sha256sum target/HikariSetup.exe
 ```
 
 The installer is `target/HikariSetup.exe`. The program is `target/x86_64-pc-windows-gnu/release/Hikari.exe`. On a Windows development machine with the MSVC Rust toolchain, Windows SDK and rc.exe on PATH, use `cargo run -- --demo` for an interface preview. The installer script expects the GNU release path.
+
+## Build the Microsoft Store package
+
+Follow the [Store build instructions](installer/store/README.md) to install the packaging tools. From the repository root, run `python installer/store/build.py`. The script enables the `store` Cargo feature and writes the unsigned MSIX under `target/store/`. Using a separate output directory keeps the Store executable out of the NSIS installer.
+
+To check the Store code on the GNU toolchain without packaging it, run
+
+```sh
+cargo test --locked --features store
+cargo clippy --locked --all-targets --features store --target x86_64-pc-windows-gnu -- -D warnings
+```
+
+The Windows startup task requires package registration. Launch the installed app from Start to test **Launch at start-up**.
 
 ## Assets and testing
 

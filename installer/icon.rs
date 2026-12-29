@@ -53,7 +53,12 @@ fn sun(n: usize) -> Vec<u8> {
 fn main() {
     use std::io::Write;
     let mut out = std::io::stdout().lock();
-    for n in [16, 20, 24, 32, 48, 64, 128, 256] {
+    let sizes: &[usize] = if std::env::args().nth(1).as_deref() == Some("--store") {
+        &[44, 50, 150, 300]
+    } else {
+        &[16, 20, 24, 32, 48, 64, 128, 256]
+    };
+    for &n in sizes {
         out.write_all(&sun(n)).unwrap();
     }
 }

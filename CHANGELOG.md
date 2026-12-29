@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (Microsoft Store submission)
+
+- Fixed a redraw issue when returning to General from another settings tab.
+- Clicking a visible tab now closes an open dropdown and switches tabs in one click.
+- Enabled launch at start-up by default for new Store installations. You can change it in General settings.
+
 ## [1.0.0](https://github.com/HumanTrash69/Hikari/releases/tag/v1.0.0)
 
 First stable release for Windows 10 and 11 on x64 PCs.
